@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Better Bilibili",
+    "description": "Adds a one-click Better Bilibili patch action at the bottom of the DSH sidebar. Clicking it checks for, installs, or updates the Bilibili desktop patch, closing a running client before the update and reopening it afterwards. The manual video-link option remains available and sends the current Bilibili video to DownKyi, parsing only the selected item. Requires the Windows Bilibili desktop client and DownKyi; official project and former download page: https://github.com/yaobiao131/downkyicore ."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "better-bilibili-patch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "「更好的B站」本地补丁：在哔哩哔哩桌面客户端播放器右键菜单一键把当前视频交给下载姬。",
+  "scripts": {
+    "test": "node --test",
+    "install-patch": "node install.mjs install",
+    "ensure-patch": "node install.mjs ensure",
+    "restore": "node install.mjs restore",
+    "status": "node install.mjs status"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1"
+  }
+}

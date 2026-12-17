@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="bdk-icon-gradient" x1="7" y1="4" x2="29" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FB7299"/>
+      <stop offset="0.52" stop-color="#B46AE4"/>
+      <stop offset="1" stop-color="#00AEEC"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 5.5v15.2m0 0-5.7-5.7m5.7 5.7 5.7-5.7" stroke="url(#bdk-icon-gradient)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.5 23.2v2.3A4.5 4.5 0 0 0 12 30h12a4.5 4.5 0 0 0 4.5-4.5v-2.3" stroke="url(#bdk-icon-gradient)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29.5" cy="6.5" r="2.1" fill="#FB7299"/>
+  <circle cx="6" cy="13.5" r="1.2" fill="#00AEEC" opacity="0.9"/>
+</svg>
