@@ -1,6 +1,6 @@
 {
   "name": "better-bilibili-patch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "「更好的B站」本地补丁：在哔哩哔哩桌面客户端播放器右键菜单一键把当前视频交给下载姬。",

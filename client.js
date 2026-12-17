@@ -41,6 +41,7 @@ window.__ModuleLoader__.load({
         pasting: '读取中…',
         placeholder: '粘贴视频、番剧或课程链接\n也可以输入 BV 号或 av 号',
         submit: '下载当前视频',
+        submitParseOnly: '交给下载姬解析',
         submitting: '正在交给下载姬…',
         statusChecking: '正在确认下载姬状态…',
         statusUnavailable: '暂时无法读取下载姬状态',
@@ -52,7 +53,9 @@ window.__ModuleLoader__.load({
         refreshStatus: '刷新状态',
         successLaunched: '已启动下载姬，并交给它解析当前视频。',
         successSent: '已把当前视频交给下载姬。',
-        successHint: '只会自动解析当前视频；合集或分P里的其他视频，由你在下载姬中决定。',
+        successParseOnly: '已把当前视频交给下载姬解析。',
+        successHint: '已按下载姬当前设置自动下载当前视频；合集或分P里的其他视频，由你在下载姬中决定。',
+        successParseOnlyHint: '你已关闭「解析后自动下载已解析视频」，请在下载姬中手动开始下载；合集里的其他视频仍由你决定。',
         footnote: '提交时会临时使用系统剪贴板通知下载姬。',
         clipboardEmpty: '剪贴板里没有可用的文字。',
         pasteFailed: '无法读取剪贴板，请点击输入框后按 Ctrl+V 粘贴。',
@@ -101,6 +104,7 @@ window.__ModuleLoader__.load({
         pasting: 'Reading…',
         placeholder: 'Paste a video, series, or course link\nYou can also enter a BV or av id',
         submit: 'Download this video',
+        submitParseOnly: 'Send to DownKyi for parsing',
         submitting: 'Sending to DownKyi…',
         statusChecking: 'Checking DownKyi…',
         statusUnavailable: 'Unable to read DownKyi status',
@@ -112,7 +116,9 @@ window.__ModuleLoader__.load({
         refreshStatus: 'Refresh status',
         successLaunched: 'DownKyi was started and is parsing this video.',
         successSent: 'This video was handed to DownKyi.',
-        successHint: 'Only this video is parsed automatically. Choose any other videos in the collection yourself in DownKyi.',
+        successParseOnly: 'This video was handed to DownKyi for parsing.',
+        successHint: 'DownKyi is set to download this video automatically. Choose any other videos in the collection yourself in DownKyi.',
+        successParseOnlyHint: 'Auto-download is turned off in DownKyi. Start the download there yourself; any other videos in the collection remain your choice.',
         footnote: 'Submission briefly uses the system clipboard to notify DownKyi.',
         clipboardEmpty: 'There is no usable text on the clipboard.',
         pasteFailed: "Couldn't read the clipboard. Click the field and press Ctrl+V.",
@@ -1016,10 +1022,13 @@ body[data-ds-dark-theme] .bdk-linkbtn {
           }
           if (response.ok && data && data.ok) {
             setValue('')
+            const autoDownload = data.autoDownload === true
             setFeedback({
               kind: 'success',
-              message: data.launched ? t('successLaunched') : t('successSent'),
-              detail: t('successHint'),
+              message: data.launched
+                ? t('successLaunched')
+                : t(autoDownload ? 'successSent' : 'successParseOnly'),
+              detail: t(autoDownload ? 'successHint' : 'successParseOnlyHint'),
             })
             setRefreshKey((key) => key + 1)
           } else {
@@ -1208,7 +1217,9 @@ body[data-ds-dark-theme] .bdk-linkbtn {
                     'aria-disabled': submitting ? 'true' : undefined,
                   },
                   submitting ? h('span', { className: 'bdk-submit__spinner', 'aria-hidden': true }) : null,
-                  submitting ? t('submitting') : t('submit'),
+                  submitting
+                    ? t('submitting')
+                    : t(status.state === 'ready' && status.data?.autoDownload === false ? 'submitParseOnly' : 'submit'),
                 ),
               ),
               feedback

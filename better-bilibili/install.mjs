@@ -33,6 +33,7 @@ const HOOK_MAIN_NAME = 'better-bilibili-main.cjs'
 const HOOK_PRELOAD_NAME = 'better-bilibili-preload.js'
 const HOOK_MARKER = 'BetterBilibili main hook'
 const API_MARKER = 'biliBetterBilibili'
+const BRIDGE_VERSION = '1.0.1'
 const MENU_LABEL = '下载（更好的B站）'
 
 function exists(filePath) {
@@ -327,6 +328,7 @@ function describeTarget(target) {
     launcherPatched = Boolean(
       hook?.includes(HOOK_MARKER) &&
         extraPreload?.includes(API_MARKER) &&
+        extraPreload?.includes(`const BRIDGE_VERSION = '${BRIDGE_VERSION}'`) &&
         mainEntry === HOOK_MAIN_NAME,
     )
   }

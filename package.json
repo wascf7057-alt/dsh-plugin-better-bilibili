@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-better-bilibili",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "更好的B站：在 DSH 侧栏一键检测并安装或更新哔哩哔哩桌面客户端本地补丁，播放页右键将当前视频交给哔哩下载姬（DownKyi），并保留手动提交视频链接的入口。",
   "license": "MIT",

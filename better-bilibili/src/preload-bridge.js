@@ -18,15 +18,14 @@
   const DELIVERY_EVIDENCE_POLL_MS = 250
   const MAX_LOG_TAIL_BYTES = 512 * 1024
   const ALLOW_STATUS_YES = 2
+  const BRIDGE_VERSION = '1.0.1'
   // DownKyi's ParseScope enum: None=1, SelectedItem=2, CurrentSection=3, All=4.
-  // Any of 2/3/4 can drive automatic parsing and downloading. SelectedItem is
-  // what the patch writes for a new setup so a collection only picks this video.
-  const AUTO_DOWNLOAD_SCOPES = new Set([2, 3, 4])
+  // SelectedItem makes a collection pick only the video the user clicked.
+  // IsAutoDownloadAll is deliberately not here: that switch belongs to the user.
   const DEFAULT_BASIC = Object.freeze({
     IsListenClipboard: ALLOW_STATUS_YES,
     IsAutoParseVideo: ALLOW_STATUS_YES,
     ParseScope: 2,
-    IsAutoDownloadAll: ALLOW_STATUS_YES,
   })
 
   class DeliveryError extends Error {}
@@ -92,8 +91,7 @@
     const issues = []
     if (basic.IsListenClipboard !== ALLOW_STATUS_YES) issues.push('监听剪贴板')
     if (basic.IsAutoParseVideo !== ALLOW_STATUS_YES) issues.push('视频自动解析')
-    if (!AUTO_DOWNLOAD_SCOPES.has(basic.ParseScope)) issues.push('视频解析范围')
-    if (basic.IsAutoDownloadAll !== ALLOW_STATUS_YES) issues.push('解析后自动下载已解析视频')
+    if (basic.ParseScope !== DEFAULT_BASIC.ParseScope) issues.push('视频解析范围')
     return issues
   }
 
@@ -331,6 +329,7 @@
         }
         await patchSettings(loaded)
       }
+      const autoDownload = loaded.data?.Basic?.IsAutoDownloadAll === ALLOW_STATUS_YES
 
       let launched = false
       if (!running) {
@@ -361,7 +360,10 @@
         ok: true,
         launched,
         url,
-        message: launched ? '已启动下载姬，只解析当前视频' : '已交给下载姬，只解析当前视频',
+        autoDownload,
+        message: autoDownload
+          ? (launched ? '已启动下载姬，自动下载当前视频' : '已交给下载姬，自动下载当前视频')
+          : (launched ? '已启动下载姬并交给它解析（自动下载已关闭）' : '已交给下载姬解析（自动下载已关闭）'),
       }
     } catch (error) {
       return { ok: false, message: error && error.message ? error.message : '提交失败，请稍后重试。' }
@@ -383,7 +385,7 @@
   contextBridge.exposeInMainWorld(
     'biliBetterBilibili',
     Object.freeze({
-      version: '1.0.0',
+      version: BRIDGE_VERSION,
       download,
     }),
   )
